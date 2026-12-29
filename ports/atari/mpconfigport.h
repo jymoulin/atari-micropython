@@ -84,13 +84,41 @@ extern void *atari_commit_exec(void *buf, size_t len, void *reloc);
 #define MICROPY_PY_SIGNAL               (0)
 #define MICROPY_PY_SELECT               (1)
 
-// socket over STinG (modsocket.c). MiNTnet under FreeMiNT: not yet.
+// socket over STinG or MiNTnet (modsocket.c).
 #define MICROPY_PY_SOCKET               (1)
 #define MICROPY_PY_NETWORK              (0)
 #define MICROPY_PY_BLUETOOTH            (0)
 #define MICROPY_PY_LWIP                 (0)
 #define MICROPY_PY_OPENAMP              (0)
 #define MICROPY_PY_ONEWIRE              (0)
+
+// The default errno list of v1.30, plus ECONNREFUSED: upstream drops it
+// there (none of their ports raises it), but connect() does here, on both
+// stacks.
+#define MICROPY_PY_ERRNO_LIST \
+    X(EPERM) \
+    X(ENOENT) \
+    X(EIO) \
+    X(EBADF) \
+    X(EAGAIN) \
+    X(ENOMEM) \
+    X(EACCES) \
+    X(EBUSY) \
+    X(EEXIST) \
+    X(ENODEV) \
+    X(EISDIR) \
+    X(EINVAL) \
+    X(EOPNOTSUPP) \
+    X(EADDRINUSE) \
+    X(ECONNABORTED) \
+    X(ECONNRESET) \
+    X(ENOBUFS) \
+    X(ENOTCONN) \
+    X(ETIMEDOUT) \
+    X(ECONNREFUSED) \
+    X(EHOSTUNREACH) \
+    X(EALREADY) \
+    X(EINPROGRESS)
 
 // We have our own os module (modatarios.c)
 #define MICROPY_PY_OS                   (0)

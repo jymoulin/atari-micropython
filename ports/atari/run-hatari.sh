@@ -37,8 +37,8 @@
 #                                                # see in the Hatari package
 #                                                # doc/keymap-sample.txt
 
-HATARI=${HATARI:-$HOME/Downloads/hatari-2.6.1_macos/Hatari.app/Contents/MacOS/Hatari}
-TOS=${TOS:-$HOME/Downloads/hatari-2.6.1_macos/Hatari.app/Contents/Resources/tos.img}
+HATARI=${HATARI:-/Applications/Hatari.app/Contents/MacOS/Hatari}
+TOS=${TOS:-/Applications/Hatari.app/Contents/Resources/tos.img}
 MACHINE=${MACHINE:-tt}
 TTRAM=${TTRAM:-8}
 COUNTRY=${COUNTRY:-fr}

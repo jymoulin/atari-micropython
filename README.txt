@@ -76,13 +76,13 @@ ST-RAM sur un STE de 2 Mo ou plus, meme sans RAM alternative.
 main.c trace les etapes d'init (ATARI_DEBUG_INIT, a passer a 0 quand le
 port sera fiable) et nlr_jump_fail() affiche l'exception.
 
-Hatari 2.6.1 dans ~/Downloads/hatari-2.6.1_macos (TOS fourni dans le
+Hatari 2.6.1 dans /Applications/Hatari.app (TOS fourni dans le
 bundle). Lancement : ports/atari/run-hatari.sh (TT + 8 Mo de TT-RAM par
 defaut, sortie console renvoyee sur le terminal par --conout 2).
 
 TOOLCHAIN
 ---------
-m68k-atari-mintelf- (gcc 13.4.0) dans /opt/cross-mint/bin. Le Makefile
+m68k-atari-mintelf- (gcc 13.5.0) dans ~/.local/opt/m68k-atari-mintelf. Le Makefile
 le trouve tout seul via MINT_BIN_DIR, il n'a pas besoin d'etre dans PATH.
 Son editeur de liens produit directement un PRG GEMDOS (0x601A) : pas
 d'etape de conversion depuis l'ELF.
@@ -146,6 +146,10 @@ py/emitnative.c, py/compile.c et mpy-cross/main.c). Puis : make clean,
 make, make CPU=68000, et la serie de tests sous Hatari.
 Passage 1.28 -> 1.29 (30/09/2026) : aucun conflit de texte. Seul
 changement subi : py/mkrules.mk lit LIBS et non plus LIB.
+Essai de la future 1.30 (29/12/2026, v1.30.0-preview-536) : aucun conflit,
+les trois binaires compilent, tests Hatari tous ok. Corrections deja
+faites dans le port : plugin GCC de l'amont coupe, ECONNREFUSED remis dans
+errno. Mettre a jour lib/mbedtls (3.6.8) et lib/micropython-lib.
 "origin" pointe sur github.com/micropython/micropython : ne jamais y
 pousser. Publication : remote "fork" = git@github.com:jymoulin/atari-micropython
 (branche atari-port, poussee le 15/10/2026).
@@ -719,4 +723,5 @@ en-tetes generes (genhdr/moduledefs.h) ne suivent pas la config.
   cd ports/atari && make CPU=68000    # build-68000/MPY00.TTP  (68000)
   cd ports/atari && make SSL=1        # build-ssl/MPY20SSL.TTP (68020+, TLS)
   cd ports/atari && make -f Makefile.tools   # MPYRUN.PRG, RUNTEST.PRG...
-Toolchain dans le PATH pour mpy-cross-atari/natmod : /opt/cross-mint/bin.
+Toolchain dans le PATH pour mpy-cross-atari/natmod :
+~/.local/opt/m68k-atari-mintelf/bin.

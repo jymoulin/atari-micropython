@@ -31,12 +31,17 @@ include ../../py/mkenv.mk
 # (m68k-atari-mintelf-, gcc 13): its linker emits a GEMDOS PRG directly, no
 # conversion step needed. Vincent Riviere's older toolchain is m68k-atari-mint-.
 # If the toolchain is not on PATH, we pick it up from MINT_BIN_DIR.
-MINT_BIN_DIR ?= /opt/cross-mint/bin
+MINT_BIN_DIR ?= $(HOME)/.local/opt/m68k-atari-mintelf/bin
 ifneq ($(wildcard $(MINT_BIN_DIR)/m68k-atari-mintelf-gcc),)
 CROSS_COMPILE ?= $(MINT_BIN_DIR)/m68k-atari-mintelf-
 else
 CROSS_COMPILE ?= m68k-atari-mintelf-
 endif
+
+# The upstream GCC checks plugin (tools/micropython_checks.cc) needs the
+# cross-gcc plugin headers and GMP on the host: not available with the
+# usual m68k-atari-mintelf toolchains, so leave it off.
+MICROPY_USE_COMPILER_PLUGIN ?= none
 
 QSTR_DEFS = qstrdefsport.h
 
@@ -109,7 +114,12 @@ LDFLAGS += $(LD_CPU_FLAGS) -Wl,--gc-sections
 # gemlib (MiNTlib): VDI and AES for modgem.c
 LIBS += -lgem -lm
 
-CSUPEROPT = -Os
+# gc.c and vm.c (py.mk). Plain -Os splits the free-block search loop of
+# gc_alloc() over 259 bytes in v1.29 and 285 in v1.30: more than the
+# 256-byte instruction cache of the 68020/68030, so it evicts itself on
+# every turn (large allocations 3x to 6x slower on a Falcon). The "stc" block
+# order keeps it in 96 contiguous bytes, at no size cost.
+CSUPEROPT = -Os -freorder-blocks-algorithm=stc
 
 SRC_C = \
 	main.c \

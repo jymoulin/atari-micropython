@@ -1,7 +1,7 @@
 # Standalone TOS utilities, built with the same toolchain as the port.
 #   make -f Makefile.tools
 
-MINT_BIN_DIR ?= /opt/cross-mint/bin
+MINT_BIN_DIR ?= $(HOME)/.local/opt/m68k-atari-mintelf/bin
 ifneq ($(wildcard $(MINT_BIN_DIR)/m68k-atari-mintelf-gcc),)
 CROSS_COMPILE ?= $(MINT_BIN_DIR)/m68k-atari-mintelf-
 else

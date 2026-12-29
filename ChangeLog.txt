@@ -1,3 +1,21 @@
+2026-12-29  Essai de la 1.30-preview, gc_alloc plus rapide
+-----------------------------------------------------------
+Amont v1.30.0-preview-536 (537 commits apres la 1.29.0) essaye a part :
+aucun conflit, trois binaires compiles, ALLTEST / NETTEST / TLSTEST ok
+sous Hatari (TT, STE 68000, Falcon + FreeMiNT). A corriger dans le port,
+fait ici (sans effet genant en 1.29) :
+  Makefile : MICROPY_USE_COMPILER_PLUGIN = none (nouveau plugin GCC de
+    l'amont, qui veut gmp.h sur le Mac) ;
+  mpconfigport.h : MICROPY_PY_ERRNO_LIST avec ECONNREFUSED, retire de la
+    liste par defaut (NETTEST tombait en AttributeError).
+gc.c et vm.c en -Os -freorder-blocks-algorithm=stc : la boucle de
+recherche de gc_alloc() depassait le cache d'instructions (256 octets) du
+68020/68030. Falcon + FreeMiNT, en 1.29 : bytes(4096) x 100 1600 -> 530 ms,
+join 2035 -> 650 ms, while 2050 -> 1855 ms, MiNTnet 156 -> 169 Ko/s.
+Taille inchangee. (Sans cela, la 1.30 doublait ces temps d'allocation.)
+Chemins : toolchain gcc 13.5.0 dans ~/.local/opt/m68k-atari-mintelf,
+Hatari dans /Applications. Avec elle : MPY20 571 Ko, MPY00 577, MPY20SSL 741.
+
 2026-10-15  Phase 8 : TLS dans MPY20SSL.TTP
 -----------------------------------------------------------
 make SSL=1 -> build-ssl/MPY20SSL.TTP (68020 seulement) : mbedTLS 3.6.6
