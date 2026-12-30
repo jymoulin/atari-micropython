@@ -123,7 +123,8 @@ class Compteur:
             self.ok += 1
         elif t.startswith("NON") or t.startswith("ECHEC"):
             self.ko += 1
-        if (t.startswith("boucle") or t.startswith("ecriture")) and "=" in t:
+        if (t.startswith("boucle") or t.startswith("ecriture") or
+                t.startswith("allocation")) and "=" in t:
             # "boucle vide : 20000 tours en 4535 ms = 226 us/tour"
             # becomes "boucle vide 226 us/tour"
             self.lignes.append("%s %s" % (" ".join(t.split(":")[0].split()),

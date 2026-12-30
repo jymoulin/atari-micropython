@@ -1,5 +1,6 @@
 # Measures the cost of the Ctrl-C hook and the cache state.
 # Compare MPY.TTP (hook every 64 opcodes) and MPY_H.TTP (every 4096).
+import gc
 import time
 import sys
 
@@ -46,4 +47,17 @@ for i in range(4096):
     b[i] = i & 0xFF
 t = time.ticks_ms() - t0
 print("ecriture tableau : 4096 en %d ms = %d us/octet" % (t, t * 1000 // 4096))
+
+# Large allocations: gc_alloc() walks past the blocks in use, up to 240 KB
+# here. Before 2026-12-30 this loop did not fit the 256-byte instruction
+# cache of the 68020/68030.
+r = []
+gc.collect()
+t0 = time.ticks_ms()
+for i in range(100):
+    r.append(bytes(4096))
+    if len(r) > 60:
+        r = []
+t = time.ticks_ms() - t0
+print("allocation 4 Ko  : 100 en %d ms = %d us" % (t, t * 10))
 print("FIN DU TEST")

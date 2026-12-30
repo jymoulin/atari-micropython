@@ -11,6 +11,8 @@ d'avertissement de redefinition (code identique).
 Hatari, binaires refaits en 1.29 et en 1.30-preview, 0 echec : ALLTEST
 11 tests sur TT + STinG v13 (dont NETTEST 28/28), 10 sur STE 68000 ;
 TLSTEST 5/5 ; Falcon + FreeMiNT : NETTEST 28/28, FSTEST 25, TLSTEST 5/5.
+BENCH.PY : nouvelle ligne "allocation" (100 x 4 Ko), pour mesurer le gain
+de gc_alloc sur machine ; ALLTEST la reporte dans ALLTEST.SUM.
 
 2026-12-29  Essai de la 1.30-preview, gc_alloc plus rapide
 -----------------------------------------------------------

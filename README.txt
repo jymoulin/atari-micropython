@@ -24,12 +24,12 @@ Sous MiNT, les noms 8.3 sortent en minuscules (FSTEST compare sans casse).
 TROIS BINAIRES, nommes d'apres le processeur qu'ils demandent :
   MPY20.TTP     make              68020 et plus : STE+TwiSTer, TT, Falcon
   MPY00.TTP     make CPU=68000    toute machine, ST/STE d'origine compris
-  MPY20SSL.TTP  make SSL=1        MPY20 + TLS (mbedTLS), ~780 Ko au lieu
-                                  de ~580 : ssl, tls, HTTPS de requests
+  MPY20SSL.TTP  make SSL=1        MPY20 + TLS (mbedTLS), ~740 Ko au lieu
+                                  de ~570 : ssl, tls, HTTPS de requests
 Chacun a son dossier (build/ et build-68000/). MPY20.TTP lance sur un
 68000 le dit et rend la main (cpucheck.c, compile en 68000 quoi qu'il
 arrive) ; MPY00.TTP tourne aussi sur 68020/030, plus lentement. Il faut
-2 Mo de RAM : le binaire fait ~550 Ko et le tas 1 Mo par defaut (sur une
+2 Mo de RAM : le binaire fait ~570 Ko et le tas 1 Mo par defaut (sur une
 machine d'1 Mo, refus propre : "Free: ST-RAM 21KB").
 MPYRUN.PRG choisit seul : MPY20.TTP si _CPU >= 20, sinon MPY00.TTP, et a
 defaut l'ancien nom MPY.TTP. Les outils (Makefile.tools) sont en 68000.
@@ -67,8 +67,8 @@ en -Os : entiers longs, flottants, chaines et f-strings, structures,
 exceptions, sys, gc, re, time, binascii, base64 gele, deflate, lecture
 de fichier par le VFS POSIX. REPL verifie a la main (Ctrl-C, Ctrl-D,
 backspace).
-Binaire : ports/atari/build/MPY20.TTP, 543 Ko en v1.29 avec GEM et code
-natif (485 Ko a la phase 1), PRGFLAGS 0x07.
+Binaire : ports/atari/build/MPY20.TTP, 571 Ko en v1.29 avec GEM, sockets et
+code natif (485 Ko a la phase 1), PRGFLAGS 0x07.
 Il faisait 2,4 Mo jusqu'au 18/09/2026 : voir PIEGE MiNTlib/strcmp.
 
 Budget memoire : ~1,5 Mo avec le tas par defaut d'1 Mo. Tient donc en
@@ -100,7 +100,7 @@ Fichiers ecrits dans ports/atari/ :
   tests/DMATEST.PY  DMA vers la RAM alternative (point ouvert n.1) --
                     n'a de sens que sur un vrai disque IDE
   tests/FSTEST.PY   systeme de fichiers : chemins, listdir, stat, walk
-  tests/BENCH.PY    vitesse de l'interprete
+  tests/BENCH.PY    vitesse de l'interprete et des allocations
   tests/PFTEST.PY   cookie jar et module platform
   tests/I2CTEST.PY  bus I2C : scan et lecture du DS3231
   tests/RTCTEST.PY  DS3231 de pres : temperature, EEPROM, derive
@@ -156,7 +156,7 @@ faut gmp.h dans la toolchain (archive du 29/12/2026) et, sur le Mac, les
 Command Line Tools. Sans eux : make MICROPY_USE_COMPILER_PLUGIN=none.
 "origin" pointe sur github.com/micropython/micropython : ne jamais y
 pousser. Publication : remote "fork" = git@github.com:jymoulin/atari-micropython
-(branche atari-port, poussee le 15/10/2026).
+(branche atari-port, poussee le 30/12/2026).
 
 PLAN
 ----
@@ -197,7 +197,7 @@ du MFP / 200 Hz en superviseur). Memoire : tas du GC (TRACKED_ALLOC).
 Sous-module : "git submodule update" refuse le commit ; le recuperer par
   cd lib/mbedtls && git fetch --depth 1 origin <commit> && git checkout <commit>
 Mesures Hatari, boucle locale, client ET serveur dans le meme programme
-(ECDHE-ECDSA P-256) : poignee de main 11,7 s sur TT 32 MHz, 32,6 s sur
+(ECDHE-ECDSA P-256) : poignee de main 11,2 s sur TT 32 MHz, 30,0 s sur
 Falcon 16 MHz. Debit chiffre (chiffrer + dechiffrer, TT) : ChaCha20 30-40
 Ko/s, AES-128-GCM 14, AES-CBC 6 ; mbedTLS prefere ChaCha20.
 Test : tests/TLSTEST.PY (empreintes, poignee de main locale, 20000

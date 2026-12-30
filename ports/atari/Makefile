@@ -3,7 +3,7 @@
 #   make CPU=68000     MPY00.TTP  any machine, stock ST/STE included
 # Each has its own build directory, so both can be kept side by side.
 #   make SSL=1         MPY20SSL.TTP  MPY20 plus TLS (mbedTLS): ssl, tls,
-#                      HTTPS for requests; ~250 KB more, hence a binary of
+#                      HTTPS for requests; ~170 KB more, hence a binary of
 #                      its own
 CPU ?= 68020
 SSL ?= 0
