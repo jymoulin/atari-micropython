@@ -15,10 +15,12 @@
 
 #include <mint/osbind.h>
 
-#define DEV_PRT     0
-#define DEV_AUX     1
-#define DEV_CON     2
-#define DEV_MIDI    3
+// Recent MiNTLibs define DEV_AUX and DEV_MIDI exactly like this, which makes
+// the redefinition a valid one.
+#define DEV_PRT     _PRT
+#define DEV_AUX     _AUX
+#define DEV_CON     _CON
+#define DEV_MIDI    _MIDI
 
 typedef struct _machine_uart_obj_t {
     mp_obj_base_t base;

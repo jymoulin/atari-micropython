@@ -82,8 +82,9 @@ defaut, sortie console renvoyee sur le terminal par --conout 2).
 
 TOOLCHAIN
 ---------
-m68k-atari-mintelf- (gcc 13.5.0) dans ~/.local/opt/m68k-atari-mintelf. Le Makefile
-le trouve tout seul via MINT_BIN_DIR, il n'a pas besoin d'etre dans PATH.
+m68k-atari-mintelf- (gcc 13.5.0, archive du 29/12/2026) dans
+~/.local/opt/m68k-atari-mintelf. Le Makefile le trouve tout seul via
+MINT_BIN_DIR, il n'a pas besoin d'etre dans PATH.
 Son editeur de liens produit directement un PRG GEMDOS (0x601A) : pas
 d'etape de conversion depuis l'ELF.
   m68k-atari-mintelf-flags   lit et ecrit les PRGFLAGS
@@ -146,10 +147,13 @@ py/emitnative.c, py/compile.c et mpy-cross/main.c). Puis : make clean,
 make, make CPU=68000, et la serie de tests sous Hatari.
 Passage 1.28 -> 1.29 (30/09/2026) : aucun conflit de texte. Seul
 changement subi : py/mkrules.mk lit LIBS et non plus LIB.
-Essai de la future 1.30 (29/12/2026, v1.30.0-preview-536) : aucun conflit,
-les trois binaires compilent, tests Hatari tous ok. Corrections deja
-faites dans le port : plugin GCC de l'amont coupe, ECONNREFUSED remis dans
-errno. Mettre a jour lib/mbedtls (3.6.8) et lib/micropython-lib.
+Essai de la future 1.30 (30/12/2026, v1.30.0-preview-536) : aucun conflit,
+les trois binaires compilent, tests Hatari tous ok. Mettre a jour
+lib/mbedtls (3.6.8) et lib/micropython-lib. ECONNREFUSED, retire d'errno
+par l'amont, est deja remis dans mpconfigport.h.
+La 1.30 compile un plugin GCC qui verifie les formats de mp_printf. Il lui
+faut gmp.h dans la toolchain (archive du 29/12/2026) et, sur le Mac, les
+Command Line Tools. Sans eux : make MICROPY_USE_COMPILER_PLUGIN=none.
 "origin" pointe sur github.com/micropython/micropython : ne jamais y
 pousser. Publication : remote "fork" = git@github.com:jymoulin/atari-micropython
 (branche atari-port, poussee le 15/10/2026).

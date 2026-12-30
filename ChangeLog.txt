@@ -1,3 +1,17 @@
+2026-12-30  Toolchain avec gmp.h : plugin GCC de l'amont actif en 1.30
+-----------------------------------------------------------
+Nouvelle archive m68k-atari-mintelf (29/12/2026 : meme gcc 13.5.0, meme
+MiNTLib, plus gmp.h, mpfr.h et mpc.h). Le plugin de la 1.30, qui verifie
+les formats de mp_printf, se compile et se charge.
+Makefile : plus de MICROPY_USE_COMPILER_PLUGIN = none ; sous macOS,
+HOSTCXX = g++ -undefined dynamic_lookup. Aucune erreur de format dans les
+trois binaires ; code identique avec et sans plugin.
+machine_uart.c : DEV_xxx definis comme dans la MiNTLib recente, plus
+d'avertissement de redefinition (code identique).
+Hatari, binaires refaits en 1.29 et en 1.30-preview, 0 echec : ALLTEST
+11 tests sur TT + STinG v13 (dont NETTEST 28/28), 10 sur STE 68000 ;
+TLSTEST 5/5 ; Falcon + FreeMiNT : NETTEST 28/28, FSTEST 25, TLSTEST 5/5.
+
 2026-12-29  Essai de la 1.30-preview, gc_alloc plus rapide
 -----------------------------------------------------------
 Amont v1.30.0-preview-536 (537 commits apres la 1.29.0) essaye a part :

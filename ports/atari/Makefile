@@ -38,10 +38,14 @@ else
 CROSS_COMPILE ?= m68k-atari-mintelf-
 endif
 
-# The upstream GCC checks plugin (tools/micropython_checks.cc) needs the
-# cross-gcc plugin headers and GMP on the host: not available with the
-# usual m68k-atari-mintelf toolchains, so leave it off.
-MICROPY_USE_COMPILER_PLUGIN ?= none
+# From v1.30 on, py/gccplugin.mk builds a plugin for the cross gcc that checks
+# the mp_printf() formats. It is on by default when the toolchain ships the
+# plugin headers (gmp.h included); MICROPY_USE_COMPILER_PLUGIN=none turns it
+# off. The gcc symbols it uses are only known once cc1 has loaded it, which
+# the macOS linker must be told.
+ifeq ($(shell uname -s),Darwin)
+HOSTCXX ?= g++ -undefined dynamic_lookup
+endif
 
 QSTR_DEFS = qstrdefsport.h
 
