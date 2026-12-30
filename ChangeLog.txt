@@ -13,6 +13,10 @@ Hatari, binaires refaits en 1.29 et en 1.30-preview, 0 echec : ALLTEST
 TLSTEST 5/5 ; Falcon + FreeMiNT : NETTEST 28/28, FSTEST 25, TLSTEST 5/5.
 BENCH.PY : nouvelle ligne "allocation" (100 x 4 Ko), pour mesurer le gain
 de gc_alloc sur machine ; ALLTEST la reporte dans ALLTEST.SUM.
+Du binaire du 15/10 a celui-ci, sous Hatari : Falcon + FreeMiNT 1965 -> 550
+ms, STE + 68020 a 8 MHz 5320 -> 3635, TT 1090 -> 895 ; a mesurer sur la
+TwiSTer. Livre dans ToTest/UPYTHON (builds 36 a 38, memes tests, 0 echec).
+Binaires d'octobre gardes dans ports/atari/build-oct15 (hors git).
 
 2026-12-29  Essai de la 1.30-preview, gc_alloc plus rapide
 -----------------------------------------------------------
